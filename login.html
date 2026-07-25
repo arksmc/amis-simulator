@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMIS - Academic Management Information System</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-split">
+            <!-- Left Panel -->
+            <div class="login-left">
+                <div class="university-seal">
+                    <div class="seal-circle">
+                        <div class="seal-inner">UP</div>
+                    </div>
+                </div>
+                <h1 class="system-title">Welcome to the UPLB Academic Management Information System</h1>
+                <p class="version-text">Version 4.16.2</p>
+                <button class="login-btn" onclick="showCourseSelection()">Login with UPmail</button>
+                <p class="disclaimer-text">
+                    <strong>DISCLAIMER:</strong> This is an educational simulator.<br>
+                    Not affiliated with UPLB. For entertainment purposes only.
+                </p>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="login-right">
+                <div class="info-panel">
+                    <h3>Steps to View Your Grades:</h3>
+                    <ol>
+                        <li>Click your name located in the upper-right corner of the screen.</li>
+                        <li>Select Grades from the tab menu.</li>
+                        <li>Enter the term (e.g., "Second Semester 2024-2025").</li>
+                        <li>Select your preferred term from the options provided.</li>
+                    </ol>
+
+                    <h3 style="margin-top: 25px;">Schedule of Activities</h3>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Registration Activity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mon, 05 Jan 2026, 10:00 AM - Fri, 23 Jan 2026, 11:59 PM</td>
+                                <td>Consent of Instructor (COI) application</td>
+                            </tr>
+                            <tr>
+                                <td>Tue, 06 Jan 2026, 10:00 AM - Fri, 09 Jan 2026, 11:59 PM</td>
+                                <td>Pre-registration Period</td>
+                            </tr>
+                            <tr>
+                                <td>Tue, 13 Jan 2026, 10:00 AM - Thu, 15 Jan 2026, 11:59 PM</td>
+                                <td>General Registration Period</td>
+                            </tr>
+                            <tr>
+                                <td>Tue, 13 Jan 2026, 10:00 AM - Fri, 23 Jan 2026</td>
+                                <td>Finalization of Enrolment</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Selection Modal (Hidden initially) -->
+    <div id="course-selection-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 style="color: var(--uplb-maroon); margin-bottom: 10px;">Select Your Degree Program</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">Choose the degree program you're enrolling in for this semester.</p>
+            
+            <div class="course-grid">
+                <button class="course-btn" onclick="selectCourse('BS CS')">
+                    <div class="course-icon">💻</div>
+                    <div class="course-name">BS Computer Science</div>
+                    <div class="course-abbr">BS CS</div>
+                </button>
+
+                <button class="course-btn" onclick="selectCourse('BS ABE')">
+                    <div class="course-icon">🌾</div>
+                    <div class="course-name">BS Agricultural & Biosystems Engineering</div>
+                    <div class="course-abbr">BS ABE</div>
+                </button>
+
+                <button class="course-btn" onclick="selectCourse('BS DevCom')">
+                    <div class="course-icon">📢</div>
+                    <div class="course-name">BS Development Communication</div>
+                    <div class="course-abbr">BS DevCom</div>
+                </button>
+
+                <button class="course-btn" onclick="selectCourse('BS Chemistry')">
+                    <div class="course-icon">⚗️</div>
+                    <div class="course-name">BS Chemistry</div>
+                    <div class="course-abbr">BS Chem</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Batch Selection Modal (Shows after course selection) -->
+    <div id="batch-selection-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 style="color: var(--uplb-maroon); margin-bottom: 10px;">Select Your Batch</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Which year did you enter UPLB?</p>
+            <p style="color: #dc3545; font-size: 0.85rem; margin-bottom: 30px; font-weight: 500;">
+                 Higher batches (older students) get priority enlistment!
+            </p>
+            
+            <div class="batch-grid">
+                <button class="batch-btn" onclick="selectBatch('2021')">
+                    <div class="batch-year">2021</div>
+                    <div class="batch-label">Senior/5th Year</div>
+                    <div class="batch-priority">Day 1 Priority</div>
+                </button>
+
+                <button class="batch-btn" onclick="selectBatch('2022')">
+                    <div class="batch-year">2022</div>
+                    <div class="batch-label">4th Year</div>
+                    <div class="batch-priority">Day 2 Priority</div>
+                </button>
+
+                <button class="batch-btn" onclick="selectBatch('2023')">
+                    <div class="batch-year">2023</div>
+                    <div class="batch-label">3rd Year</div>
+                    <div class="batch-priority">Day 3 Priority</div>
+                </button>
+
+                <button class="batch-btn" onclick="selectBatch('2024')">
+                    <div class="batch-year">2024</div>
+                    <div class="batch-label">2nd Year</div>
+                    <div class="batch-priority">Day 4 Priority</div>
+                </button>
+
+                <button class="batch-btn" onclick="selectBatch('2025')">
+                    <div class="batch-year">2025</div>
+                    <div class="batch-label">Freshmen</div>
+                    <div class="batch-priority">Day 5 Priority</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMIS Enlistment Simulator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="logo-circle">
+                <span style="color:yellow; font-weight:bold;">AES</span>
+            </div>
+            <div class="university-name">
+                <span class="uni-top">UPLB AMIS Enlistment</span>
+                <span class="uni-bot">Simulator</span>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar"></div>
+            <span class="user-name">MARK DANIEL</span>
+            <div class="menu-dots">⋮</div>
+        </div>
+    </nav>
+
+    <div id="game-controls" style="text-align: center; margin: 20px 0;">
+        <button id="start-btn" onclick="startGame()" style="background: #28a745; color: white; border: none; padding: 15px 30px; font-size: 1.2rem; font-weight: bold; border-radius: 5px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+            START ENLISTMENT PERIOD
+        </button>
+        <button id="advance-day-btn" onclick="advanceDay()" style="display: none; background: #17a2b8; color: white; border: none; padding: 10px 20px; font-size: 0.9rem; font-weight: bold; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+            Advance to Next Day ⏭️
+        </button>
+        <button onclick="resetGame()" style="background: #dc3545; color: white; border: none; padding: 10px 20px; font-size: 0.9rem; font-weight: bold; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+            Reset Game
+        </button>
+    </div>
+
+    <!-- Day Display Banner -->
+    <div style="background: linear-gradient(135deg, #7B1113, #5a0d0f); color: white; padding: 15px; text-align: center; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+        <div id="current-day-display" style="font-size: 1.1rem;">
+            Loading day information...
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Mission Card -->
+        <div class="card mission-card" id="mission-container" style="border-left: 5px solid var(--uplb-maroon);">
+            <div class="card-header" style="background: #eee; color: #333; font-size: 0.8rem;">
+                TARGET FORM 5 (MISSION)
+            </div>
+            <div class="card-body">
+                <p id="target-degree" style="font-weight: bold; margin-bottom: 5px; color: var(--uplb-maroon);">Degree: Loading...</p>
+                <p style="font-size: 0.85rem; margin-bottom: 10px;">Enlist in the following to pass the semester:</p>
+                <ul id="mission-list" style="font-size: 0.9rem; padding-left: 20px;">
+                    <!-- Mission items will be inserted here -->
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Schedule Card -->
+        <div class="card">
+            <div class="card-header header-blue">
+                SCHEDULE
+            </div>
+            <div class="card-body schedule-container">
+                <div class="schedule-placeholder">
+                    <p style="text-align: center; color: #999; padding: 20px;">No classes scheduled yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Box -->
+        <div class="warning-box" style="background: var(--warning-bg); color: var(--warning-text); padding: 15px; border-radius: 4px; margin-bottom: 20px; border-left: 4px solid #856404;">
+            <strong>⚠ Enlistment Warnings:</strong>
+            <p style="margin: 5px 0 0 0;">-- All Clear --</p>
+        </div>
+
+        <!-- Active Enlistment Card -->
+        <div class="card">
+            <div class="card-header header-maroon">
+                ACTIVE ENLISTMENT
+            </div>
+            <div class="card-body" id="course-list">
+                <p style="text-align:center; color:#666;">Your cart is empty. Search for classes below.</p>
+            </div>
+            
+            <div class="enlistment-footer">
+                <div class="stats">
+                    <span>Scholastic Standing: Good Standing</span>
+                    <span>Allowed Max Units: 20</span>
+                    <span>Enlisted Academic Units: <span id="total-units">0</span></span>
+                </div>
+                <div class="action-area">
+                    <button id="enlist-all-btn" onclick="attemptEnlistAll()">Enlist All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Card -->
+        <div class="card">
+            <div class="card-header header-maroon">
+                SEARCH CLASS
+            </div>
+            <div class="card-body search-area">
+                <div class="search-bar" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="search-input" placeholder="Enter Course Code (e.g. CMSC, MATH, HK)" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <button class="btn-blue" onclick="searchCourses()">Search</button>
+                </div>
+                
+                <div id="search-results" style="max-height: 400px; overflow-y: auto;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #666; font-size: 0.85rem;">
+        <p>AMIS Simulator v4.0 - Educational Purposes Only</p>
+        <p style="font-size: 0.75rem; margin-top: 5px;">This is a game simulation. Not affiliated with UPLB.</p>
+    </footer>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>

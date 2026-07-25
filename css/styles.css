@@ -1,0 +1,616 @@
+:root {
+    /* Colors from your screenshots */
+    --uplb-maroon: #7B1113;
+    --uplb-green: #00573D;
+    --card-blue: #4285F4;
+    --bg-gray: #F4F6F9;
+    --text-dark: #333;
+    --btn-blue: #2A62CC; 
+    --warning-bg: #FFF3CD;
+    --warning-text: #856404;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-gray);
+    margin: 0;
+    color: var(--text-dark);
+    padding-bottom: 50px;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    border-top: 4px solid var(--uplb-maroon);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+
+.logo-circle { 
+    width: 35px; 
+    height: 35px; 
+    background-color: var(--uplb-green); 
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+
+.university-name { 
+    display: flex; 
+    flex-direction: column; 
+    line-height: 1.1; 
+}
+
+.uni-top { 
+    font-size: 0.75rem; 
+    color: var(--uplb-maroon); 
+}
+
+.uni-bot { 
+    font-size: 0.9rem; 
+    font-weight: bold; 
+    color: var(--uplb-maroon); 
+    letter-spacing: 0.5px; 
+}
+
+.amis-label { 
+    color: #555; 
+    font-weight: 500; 
+    margin-left: 10px; 
+}
+
+.user-profile { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    font-weight: bold; 
+    font-size: 0.9rem; 
+}
+
+.user-avatar { 
+    width: 30px; 
+    height: 30px; 
+    background: #333; 
+    border-radius: 50%; 
+}
+
+/* Layout & Cards */
+.container { 
+    max-width: 900px; 
+    margin: 20px auto; 
+    padding: 0 15px; 
+}
+
+.card {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-header {
+    color: white;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.header-blue { 
+    background-color: var(--card-blue); 
+}
+
+.header-maroon { 
+    background-color: var(--uplb-maroon); 
+}
+
+.card-body { 
+    padding: 20px; 
+}
+
+/* Enlistment Footer (Where the button lives) */
+.enlistment-footer {
+    border-top: 1px solid #eee;
+    padding: 15px 20px;
+    background: #fafafa;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: #333;
+    gap: 5px;
+}
+
+#enlist-all-btn {
+    background-color: var(--card-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+#enlist-all-btn:hover { 
+    background-color: #3367D6; 
+}
+
+/* Search Section */
+.btn-blue {
+    background-color: var(--btn-blue);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-blue:hover {
+    background-color: #1e4d99;
+}
+
+/* Course Card Styles */
+.course-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+/* The Blue Header */
+.cc-header {
+    background-color: var(--card-blue);
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.cc-header-left { 
+    display: flex; 
+    gap: 15px; 
+    align-items: center; 
+}
+
+.units-badge { 
+    font-weight: normal; 
+    font-size: 0.85rem; 
+    opacity: 0.9; 
+}
+
+/* The White Body */
+.cc-body {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Left Side: Class Details */
+.class-details { 
+    font-size: 0.85rem; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+.detail-row { 
+    display: block; 
+}
+
+.day-badge {
+    display: inline-block;
+    background-color: #8B0000;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    margin-right: 5px;
+}
+
+/* Right Side: Action Buttons */
+.action-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 140px;
+}
+
+.status-text { 
+    font-style: italic; 
+    color: #666; 
+    font-size: 0.8rem; 
+}
+
+.btn-group { 
+    display: flex; 
+    gap: 5px; 
+}
+
+.btn-enlist {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-enlist:hover {
+    background-color: #218838;
+}
+
+.btn-remove {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-remove:hover {
+    background-color: #c82333;
+}
+
+/* The "Slots" Counter */
+.slots-badge {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.slots-low {
+    background-color: #FFA500;
+    animation: pulse 2s infinite;
+}
+
+.slots-full { 
+    background-color: #dc3545; 
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Schedule Grid */
+.schedule-container {
+    padding: 0;
+    overflow-x: auto;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 50px repeat(6, 1fr);
+    grid-template-rows: 40px repeat(13, 50px);
+    min-width: 600px;
+    background-color: #E8F5E9;
+    border: 1px solid #ccc;
+    font-size: 0.75rem;
+}
+
+/* The Grid Cells */
+.grid-header {
+    background-color: #1E4D2B;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.time-label {
+    background-color: #A5D6A7;
+    color: #1E4D2B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.grid-cell {
+    border-bottom: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+/* The Success Block (The Green Brick) */
+.class-block {
+    background-color: #155724;
+    color: white;
+    padding: 4px;
+    margin: 1px;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.65rem;
+    z-index: 10;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    line-height: 1.2;
+}
+
+.class-block strong {
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+.class-block span {
+    font-size: 0.6rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Navbar */
+    .navbar {
+        padding: 8px 15px;
+        flex-wrap: wrap;
+    }
+    
+    .logo-circle {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .uni-top {
+        font-size: 0.7rem;
+    }
+    
+    .uni-bot {
+        font-size: 0.8rem;
+    }
+    
+    .user-profile {
+        font-size: 0.8rem;
+    }
+    
+    .user-avatar {
+        width: 25px;
+        height: 25px;
+    }
+    
+    /* Game Controls */
+    #game-controls {
+        padding: 10px;
+    }
+    
+    #game-controls button {
+        display: block;
+        width: 100%;
+        margin: 10px 0 !important;
+        padding: 12px 20px !important;
+        font-size: 1rem !important;
+    }
+    
+    #start-btn {
+        font-size: 1.1rem !important;
+    }
+    
+    /* Course Cards */
+    .cc-body {
+        flex-direction: column;
+    }
+    
+    .action-col {
+        width: 100%;
+        align-items: flex-start;
+        margin-top: 15px;
+    }
+    
+    .btn-group {
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .btn-enlist, .btn-remove {
+        flex: 1;
+        padding: 10px 15px;
+        font-size: 0.9rem;
+        min-height: 48px; /* Better touch target */
+    }
+    
+    /* Search Bar */
+    .search-bar {
+        flex-direction: column !important;
+    }
+    
+    .search-bar input {
+        width: 100% !important;
+        margin-bottom: 10px;
+        font-size: 16px !important; /* Prevents zoom on iOS */
+        padding: 12px !important;
+        min-height: 48px;
+    }
+    
+    .btn-blue {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1rem;
+        min-height: 48px;
+    }
+    
+    /* Schedule Grid - Horizontal Scroll */
+    .schedule-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -15px;
+        padding: 0 15px;
+    }
+    
+    .schedule-grid {
+        min-width: 800px; /* Force desktop width, allow horizontal scroll */
+        font-size: 0.65rem;
+    }
+    
+    .grid-header, .time-label {
+        font-size: 0.7rem;
+    }
+    
+    .class-block {
+        font-size: 0.6rem;
+    }
+    
+    .class-block strong {
+        font-size: 0.65rem;
+    }
+    
+    /* Mission Card */
+    .mission-card {
+        margin-bottom: 15px;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    #mission-list {
+        font-size: 0.85rem;
+    }
+    
+    /* Enlistment Footer */
+    .enlistment-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    #enlist-all-btn {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1rem;
+        min-height: 48px;
+    }
+    
+    .stats {
+        font-size: 0.8rem;
+    }
+    
+    /* Notification Banner */
+    #notification-banner {
+        font-size: 0.85rem;
+        padding: 12px 15px;
+    }
+    
+    /* Day Display */
+    #current-day-display {
+        font-size: 0.95rem !important;
+        padding: 10px !important;
+    }
+    
+    /* Card Headers */
+    .card-header {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+    
+    .cc-header {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+    
+    /* Warning Box */
+    .warning-box {
+        font-size: 0.85rem;
+        padding: 12px;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+    .schedule-grid {
+        grid-template-columns: 40px repeat(6, 1fr);
+        grid-template-rows: 35px repeat(13, 45px);
+        min-width: 700px;
+    }
+    
+    .course-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .batch-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Landscape Mode */
+@media (max-width: 926px) and (orientation: landscape) {
+    .schedule-container {
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* All buttons get bigger touch targets */
+    button {
+        min-height: 48px;
+        min-width: 48px;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .btn-enlist:hover,
+    .btn-remove:hover,
+    .btn-blue:hover,
+    #enlist-all-btn:hover {
+        transform: none;
+    }
+    
+    /* Better tap highlighting */
+    button:active {
+        opacity: 0.7;
+    }
+}
